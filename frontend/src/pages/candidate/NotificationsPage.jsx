@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'react';
+import { Bell, CheckCheck } from 'lucide-react';
+import { notificationAPI } from '../../services/api';
+import PageHeader from '../../components/common/PageHeader';
+import LoadingSpinner from '../../components/common/LoadingSpinner';
+import EmptyState from '../../components/common/EmptyState';
+import { formatDateTime } from '../../utils/formatters';
+import { useToast } from '../../hooks/useToast';
+
+const NotificationsPage = () => {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
+
+  const load = () => {
+    notificationAPI
+      .list()
+      .then((res) => setItems(res.data?.data || []))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const handleMarkRead = async (id) => {
+    await notificationAPI.markRead(id);
+    setItems((prev) => prev.map((n) => (n._id === id ? { ...n, isRead: true } : n)));
+  };
+
+  const handleMarkAll = async () => {
+    await notificationAPI.markAllRead();
+    setItems((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    showToast('All notifications marked as read');
+  };
+
+  if (loading) return <LoadingSpinner />;
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Notifications"
+        subtitle="System alerts, interview invitations, and hiring updates."
+        actions={
+          items.some((i) => !i.isRead) && (
+            <button onClick={handleMarkAll} className="btn-secondary">
+              <CheckCheck className="h-4 w-4" /> Mark All Read
+            </button>
+          )
+        }
+      />
+
+      {items.length === 0 ? (
+        <EmptyState title="No notifications" description="You are all caught up." />
+      ) : (
+        <div className="space-y-3">
+          {items.map((n) => (
+            <div
+              key={n._id}
+              className={`card flex items-start justify-between gap-4 p-4 ${n.isRead ? 'opacity-80' : 'border-l-4 border-l-[#2563EB]'}`}
+            >
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 rounded-lg bg-blue-50 p-2 text-[#2563EB]">
+                  <Bell className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#102B46]">{n.title}</h3>
+                  <p className="mt-1 text-sm text-slate-600">{n.message}</p>
+                  <p className="mt-1 text-xs text-slate-400">{formatDateTime(n.createdAt)}</p>
+                </div>
+              </div>
+              {!n.isRead && (
+                <button onClick={() => handleMarkRead(n._id)} className="shrink-0 text-xs font-semibold text-[#2563EB] hover:underline">
+                  Mark Read
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default NotificationsPage;
