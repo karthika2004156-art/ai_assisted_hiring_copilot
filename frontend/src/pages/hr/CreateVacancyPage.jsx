@@ -1,3 +1,4 @@
+// PB01: Vacancy creation feature
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { vacancyAPI } from '../../services/api';

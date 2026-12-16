@@ -1,3 +1,4 @@
+// PB01: Vacancy creation feature
 import { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle, Globe } from 'lucide-react';
 import { vacancyAPI } from '../../services/api';

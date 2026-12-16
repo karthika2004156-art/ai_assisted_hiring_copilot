@@ -1,3 +1,4 @@
+// PB01: Vacancy creation feature
 const Vacancy = require('../models/Vacancy');
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
