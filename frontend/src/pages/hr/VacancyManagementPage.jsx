@@ -1,3 +1,4 @@
+// PB01: Vacancy creation feature
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PlusCircle, Edit2, XCircle, Globe } from 'lucide-react';
