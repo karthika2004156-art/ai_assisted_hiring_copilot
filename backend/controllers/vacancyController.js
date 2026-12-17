@@ -4,6 +4,7 @@
 // PB04: Qualifications and experience requirements
 // PB05: Update existing vacancy feature
 // PB06: Review submitted vacancies awaiting approval
+// PB07: Approve submitted vacancy
 const Vacancy = require('../models/Vacancy');
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
