@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, XCircle } from 'lucide-react';
+import { Award, XCircle, Download } from 'lucide-react';
 import { interviewAPI } from '../../services/api';
 import { useToast } from '../../hooks/useToast';
 import PageHeader from '../../components/common/PageHeader';
@@ -45,7 +45,7 @@ const FinalHiringDecisionPage = () => {
       ) : (
         <div className="space-y-5">
           {interviews.map((iv) => (
-            <div key={iv._id} className="card p-6">
+            <div key={iv._id} className="card card-3d-hover p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-3">
@@ -73,7 +73,24 @@ const FinalHiringDecisionPage = () => {
 
               {iv.offerLetterText && (
                 <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                  <h4 className="text-sm font-bold text-[#16A078]">Generated Offer Letter</h4>
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-sm font-bold text-[#16A078]">Generated Offer Letter</h4>
+                    <button
+                      onClick={() => {
+                        const blob = new Blob([iv.offerLetterText], { type: 'text/plain;charset=utf-8' });
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.setAttribute('download', `Offer-${(iv.applicationId?.candidateName || 'Candidate').replace(/\s+/g, '_')}.txt`);
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                      }}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#102B46] hover:underline"
+                    >
+                      <Download className="h-3.5 w-3.5" /> Download Offer Letter
+                    </button>
+                  </div>
                   <pre className="mt-2 whitespace-pre-wrap font-sans text-xs text-slate-800">{iv.offerLetterText}</pre>
                 </div>
               )}

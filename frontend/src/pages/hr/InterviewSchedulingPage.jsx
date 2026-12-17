@@ -63,6 +63,16 @@ const InterviewSchedulingPage = () => {
     }
   };
 
+  const handleStatusUpdate = async (id, status) => {
+    try {
+      await interviewAPI.update(id, { status });
+      showToast(`Interview marked as ${status}`);
+      loadAll();
+    } catch (err) {
+      showToast(err.response?.data?.message || 'Unable to update interview', 'error');
+    }
+  };
+
   const columns = [
     {
       key: 'candidate',
@@ -78,7 +88,24 @@ const InterviewSchedulingPage = () => {
     { key: 'interviewerName', header: 'Interviewer' },
     { key: 'scheduledDate', header: 'Date & Time', render: (r) => formatDateTime(r.scheduledDate) },
     { key: 'questions', header: 'AI Questions', render: (r) => `${r.generatedQuestions?.length || 0} questions` },
-    { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> }
+    { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
+    {
+      key: 'actions',
+      header: 'Manage',
+      render: (r) =>
+        r.status === 'Scheduled' ? (
+          <div className="flex gap-2">
+            <button onClick={() => handleStatusUpdate(r._id, 'Completed')} className="text-xs font-semibold text-[#16A078] hover:underline">
+              Complete
+            </button>
+            <button onClick={() => handleStatusUpdate(r._id, 'Cancelled')} className="text-xs font-semibold text-rose-600 hover:underline">
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <span className="text-xs text-slate-400">—</span>
+        )
+    }
   ];
 
   return (

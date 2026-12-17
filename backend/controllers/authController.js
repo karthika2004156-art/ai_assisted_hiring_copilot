@@ -201,8 +201,71 @@ const getUsers = asyncHandler(async (req, res) => {
   if (req.query.role) filter.role = req.query.role;
   const users = await User.find(filter)
     .select('-password -resetPasswordToken -resetPasswordExpires')
-    .sort({ name: 1 });
+    .sort({ createdAt: -1, name: 1 });
   return ApiResponse.success(res, users);
+});
+
+const updateStaffUser = asyncHandler(async (req, res) => {
+  const { name, role, department, phone, isActive } = req.body;
+  const user = await User.findById(req.params.id);
+  if (!user) return ApiResponse.error(res, 'User not found', 404);
+
+  if (req.user.id === user._id.toString() && isActive === false) {
+    return ApiResponse.error(res, 'You cannot deactivate your own active account', 400);
+  }
+
+  const allowedRoles = ['Admin', 'Management', 'HR', 'HiringManager', 'Interviewer', 'Candidate'];
+  if (role !== undefined) {
+    if (!allowedRoles.includes(role)) {
+      return ApiResponse.error(res, 'Invalid role specified', 400);
+    }
+    user.role = role;
+  }
+  if (name !== undefined) user.name = String(name).trim();
+  if (department !== undefined) user.department = department;
+  if (phone !== undefined) user.phone = phone;
+  if (typeof isActive === 'boolean') user.isActive = isActive;
+
+  await user.save();
+
+  await AuditLog.create({
+    action: 'UPDATE_STAFF_USER',
+    entityType: 'User',
+    entityId: user._id.toString(),
+    performedBy: req.user?.email || req.user?.id,
+    userRole: req.user?.role,
+    ipAddress: req.ip,
+    details: { role: user.role, isActive: user.isActive }
+  });
+
+  return ApiResponse.success(res, sanitizeUser(user), 'User updated successfully');
+});
+
+const changePassword = asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword || newPassword.length < 6) {
+    return ApiResponse.error(res, 'Current password and new password (min 6 chars) are required', 400);
+  }
+
+  const user = await User.findById(req.user.id);
+  if (!user) return ApiResponse.error(res, 'User not found', 404);
+
+  const valid = await bcrypt.compare(currentPassword, user.password);
+  if (!valid) return ApiResponse.error(res, 'Current password is incorrect', 400);
+
+  user.password = await bcrypt.hash(newPassword, 10);
+  await user.save();
+
+  await AuditLog.create({
+    action: 'CHANGE_PASSWORD',
+    entityType: 'User',
+    entityId: user._id.toString(),
+    performedBy: user.email,
+    userRole: user.role,
+    ipAddress: req.ip
+  });
+
+  return ApiResponse.success(res, null, 'Password updated successfully');
 });
 
 module.exports = {
@@ -213,5 +276,7 @@ module.exports = {
   updateProfile,
   forgotPassword,
   resetPassword,
-  getUsers
+  getUsers,
+  updateStaffUser,
+  changePassword
 };

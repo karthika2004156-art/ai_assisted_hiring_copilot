@@ -19,7 +19,7 @@ export const formatDateTime = (dateStr) => {
 };
 
 export const getScoreBadgeClass = (score = 0) => {
-  if (score >= 75) return 'bg-emerald-50 text-[#16A078] border-emerald-200';
-  if (score >= 50) return 'bg-blue-50 text-[#2563EB] border-blue-200';
-  return 'bg-amber-50 text-amber-700 border-amber-200';
+  if (score >= 75) return 'bg-[#FF5A00]/20 text-[#FFB347] border-[#FF5A00]/50';
+  if (score >= 50) return 'bg-[#FF7A1A]/15 text-[#FF7A1A] border-[#FF7A1A]/40';
+  return 'bg-neutral-800 text-neutral-300 border-neutral-600';
 };

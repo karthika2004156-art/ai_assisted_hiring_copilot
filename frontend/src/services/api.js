@@ -36,7 +36,10 @@ export const authAPI = {
   resetPassword: (payload) => api.post('/auth/reset-password', payload),
   getProfile: () => api.get('/auth/profile'),
   updateProfile: (payload) => api.put('/auth/profile', payload),
-  getUsers: (params) => api.get('/auth/users', { params })
+  changePassword: (payload) => api.put('/auth/change-password', payload),
+  getUsers: (params) => api.get('/auth/users', { params }),
+  createUser: (payload) => api.post('/auth/users', payload),
+  updateUser: (id, payload) => api.put(`/auth/users/${id}`, payload)
 };
 
 export const vacancyAPI = {
@@ -89,7 +92,8 @@ export const dashboardAPI = {
 export const notificationAPI = {
   list: () => api.get('/notifications'),
   markRead: (id) => api.put(`/notifications/${id}/read`),
-  markAllRead: () => api.put('/notifications/read-all')
+  markAllRead: () => api.put('/notifications/read-all'),
+  submitContact: (payload) => api.post('/notifications/contact', payload)
 };
 
 export const reportAPI = {

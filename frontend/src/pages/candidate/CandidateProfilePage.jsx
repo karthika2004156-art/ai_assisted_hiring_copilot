@@ -51,27 +51,27 @@ const CandidateProfilePage = () => {
       <form onSubmit={handleSubmit} className="card space-y-5 p-6">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-[#102B46]">Full Name</label>
+            <label className="mb-1 block text-sm font-semibold text-neutral-200">Full Name</label>
             <input required className="input-field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-semibold text-[#102B46]">Email Address</label>
-            <input disabled className="input-field bg-slate-50 text-slate-500" value={user?.email || ''} />
+            <label className="mb-1 block text-sm font-semibold text-neutral-200">Email Address</label>
+            <input disabled className="input-field opacity-60" value={user?.email || ''} />
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[#102B46]">Phone Number</label>
+          <label className="mb-1 block text-sm font-semibold text-neutral-200">Phone Number</label>
           <input className="input-field" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[#102B46]">Skills (comma-separated)</label>
+          <label className="mb-1 block text-sm font-semibold text-neutral-200">Skills (comma-separated)</label>
           <input className="input-field" placeholder="React, Node.js, MongoDB" value={form.skills} onChange={(e) => setForm({ ...form, skills: e.target.value })} />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-semibold text-[#102B46]">Professional Summary</label>
+          <label className="mb-1 block text-sm font-semibold text-neutral-200">Professional Summary</label>
           <textarea rows={4} className="input-field" value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} />
         </div>
 

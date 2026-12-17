@@ -44,29 +44,29 @@ const CandidateDashboardPage = () => {
       <ErrorAlert message={error} />
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard title="My Applications" value={stats?.applications?.total ?? apps.length} icon={FileText} accent="blue" />
-        <KpiCard title="Shortlisted" value={stats?.applications?.shortlisted ?? 0} icon={Briefcase} accent="green" />
+        <KpiCard title="My Applications" value={stats?.applications?.total ?? apps.length} icon={FileText} accent="orange" />
+        <KpiCard title="Shortlisted" value={stats?.applications?.shortlisted ?? 0} icon={Briefcase} accent="amber" />
         <KpiCard title="Upcoming Interviews" value={stats?.interviews?.upcoming ?? 0} icon={Calendar} accent="navy" />
-        <KpiCard title="Unread Alerts" value={stats?.unreadNotifications ?? 0} icon={Bell} accent="amber" />
+        <KpiCard title="Unread Alerts" value={stats?.unreadNotifications ?? 0} icon={Bell} accent="green" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="card p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#102B46]">Recent Applications</h2>
-            <Link to="/candidate/applications" className="text-xs font-semibold text-[#2563EB] hover:underline">
+            <h2 className="text-base font-bold text-white">Recent Applications</h2>
+            <Link to="/candidate/applications" className="text-xs font-semibold text-[#FFB347] hover:text-[#FF5A00]">
               View All
             </Link>
           </div>
           {apps.length === 0 ? (
-            <p className="text-sm text-slate-500">You have not submitted any applications yet.</p>
+            <p className="text-sm text-neutral-400">You have not submitted any applications yet.</p>
           ) : (
             <div className="space-y-3">
               {apps.slice(0, 5).map((a) => (
-                <div key={a._id} className="flex items-center justify-between rounded-lg border border-slate-100 bg-[#F4F6F9] px-4 py-3">
+                <div key={a._id} className="flex items-center justify-between rounded-xl border border-white/10 bg-[#242424]/80 px-4 py-3">
                   <div>
-                    <p className="text-sm font-semibold text-[#102B46]">{a.vacancyId?.title || 'Role'}</p>
-                    <p className="text-xs text-slate-500">Applied {formatDate(a.createdAt)}</p>
+                    <p className="text-sm font-semibold text-white">{a.vacancyId?.title || 'Role'}</p>
+                    <p className="text-xs text-neutral-400">Applied {formatDate(a.createdAt)}</p>
                   </div>
                   <StatusBadge status={a.status} />
                 </div>
@@ -76,19 +76,19 @@ const CandidateDashboardPage = () => {
         </div>
 
         <div className="card p-6">
-          <h2 className="mb-4 text-base font-bold text-[#102B46]">Scheduled Interviews</h2>
+          <h2 className="mb-4 text-base font-bold text-white">Scheduled Interviews</h2>
           {interviews.length === 0 ? (
-            <p className="text-sm text-slate-500">No interviews scheduled yet.</p>
+            <p className="text-sm text-neutral-400">No interviews scheduled yet.</p>
           ) : (
             <div className="space-y-3">
               {interviews.map((iv) => (
-                <div key={iv._id} className="rounded-lg border border-slate-100 bg-[#F4F6F9] p-4">
+                <div key={iv._id} className="rounded-xl border border-white/10 bg-[#242424]/80 p-4">
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-semibold text-[#102B46]">{iv.applicationId?.vacancyId?.title || iv.stage}</p>
+                    <p className="text-sm font-semibold text-white">{iv.applicationId?.vacancyId?.title || iv.stage}</p>
                     <StatusBadge status={iv.status} />
                   </div>
-                  <p className="mt-1 text-xs text-slate-600">{iv.stage} • {formatDateTime(iv.scheduledDate)}</p>
-                  <p className="mt-1 text-xs text-slate-500">Location/Link: {iv.meetingLink || iv.location}</p>
+                  <p className="mt-1 text-xs text-neutral-300">{iv.stage} • {formatDateTime(iv.scheduledDate)}</p>
+                  <p className="mt-1 text-xs text-neutral-400">Location/Link: {iv.meetingLink || iv.location}</p>
                 </div>
               ))}
             </div>

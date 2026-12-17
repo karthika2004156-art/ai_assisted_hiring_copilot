@@ -40,7 +40,7 @@ const MyApplicationsPage = () => {
   };
 
   const columns = [
-    { key: 'role', header: 'Position', render: (r) => <span className="font-semibold text-[#102B46]">{r.vacancyId?.title || 'Role'}</span> },
+    { key: 'role', header: 'Position', render: (r) => <span className="font-semibold text-white">{r.vacancyId?.title || 'Role'}</span> },
     { key: 'department', header: 'Department', render: (r) => r.vacancyId?.department || '—' },
     { key: 'createdAt', header: 'Applied Date', render: (r) => formatDate(r.createdAt) },
     { key: 'status', header: 'Stage', render: (r) => <StatusBadge status={r.status} /> },
@@ -49,10 +49,10 @@ const MyApplicationsPage = () => {
       header: 'Actions',
       render: (r) => (
         <div className="flex items-center gap-3">
-          <button onClick={() => handleDownloadCV(r)} className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline">
+          <button onClick={() => handleDownloadCV(r)} className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB347] hover:text-[#FF5A00]">
             <Download className="h-3.5 w-3.5" /> CV
           </button>
-          <Link to="/candidate/tracking" state={{ selectedId: r._id }} className="text-xs font-semibold text-[#16A078] hover:underline">
+          <Link to="/candidate/tracking" state={{ selectedId: r._id }} className="text-xs font-semibold text-[#FF7A1A] hover:underline">
             Track →
           </Link>
         </div>

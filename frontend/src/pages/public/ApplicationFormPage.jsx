@@ -72,16 +72,16 @@ const ApplicationFormPage = () => {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link to={`/careers/${vacancyId}`} className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline">
+      <Link to={`/careers/${vacancyId}`} className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#FFB347] hover:text-[#FF5A00]">
         <ArrowLeft className="h-4 w-4" /> Back to Job Details
       </Link>
 
       <div className="card p-8">
-        <h1 className="text-2xl font-extrabold text-[#102B46]">Apply for {vacancy?.title || 'Position'}</h1>
-        <p className="mt-1 text-sm text-slate-600">{vacancy?.department} • {vacancy?.location}</p>
+        <h1 className="text-2xl font-extrabold text-white">Apply for {vacancy?.title || 'Position'}</h1>
+        <p className="mt-1 text-sm text-neutral-400">{vacancy?.department} • {vacancy?.location}</p>
 
-        <div className="mt-4 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-xs text-slate-700">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" />
+        <div className="mt-4 flex items-start gap-3 rounded-xl border border-[#FF5A00]/35 bg-[#FF5A00]/10 p-4 text-xs text-neutral-200">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF7A1A]" />
           <span>
             Your CV is securely stored and never exposed publicly. Personal identifiers are redacted during AI-assisted skill screening, and all hiring decisions are made by human reviewers.
           </span>
@@ -94,35 +94,35 @@ const ApplicationFormPage = () => {
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Full Name *</label>
+              <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Full Name *</label>
               <input className="input-field" {...register('candidateName', { required: 'Full name is required' })} />
-              {errors.candidateName && <p className="mt-1 text-xs text-rose-600">{errors.candidateName.message}</p>}
+              {errors.candidateName && <p className="mt-1 text-xs text-rose-400">{errors.candidateName.message}</p>}
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Email Address *</label>
+              <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Email Address *</label>
               <input
                 type="email"
                 className="input-field"
                 {...register('candidateEmail', { required: 'Valid email is required' })}
               />
-              {errors.candidateEmail && <p className="mt-1 text-xs text-rose-600">{errors.candidateEmail.message}</p>}
+              {errors.candidateEmail && <p className="mt-1 text-xs text-rose-400">{errors.candidateEmail.message}</p>}
             </div>
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Phone Number</label>
+            <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Phone Number</label>
             <input className="input-field" placeholder="+94 77 123 4567" {...register('phone')} />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Upload CV (PDF or DOCX, max 5MB) *</label>
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-[#F4F6F9] px-6 py-8 text-center transition hover:border-[#2563EB]">
-              <Upload className="h-7 w-7 text-[#2563EB]" />
-              <span className="mt-2 text-sm font-semibold text-[#102B46]">
+            <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Upload CV (PDF or DOCX, max 5MB) *</label>
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#FF5A00]/40 bg-[#242424]/70 px-6 py-8 text-center transition hover:border-[#FF7A1A] hover:bg-[#242424]">
+              <Upload className="h-7 w-7 text-[#FF7A1A]" />
+              <span className="mt-2 text-sm font-semibold text-white">
                 {selectedFile ? selectedFile.name : 'Click to select PDF or DOCX file'}
               </span>
-              <span className="mt-1 text-xs text-slate-500">Accepted formats: .pdf, .docx</span>
+              <span className="mt-1 text-xs text-neutral-400">Accepted formats: .pdf, .docx</span>
               <input
                 type="file"
                 accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -133,7 +133,7 @@ const ApplicationFormPage = () => {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Cover Note (Optional)</label>
+            <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Cover Note (Optional)</label>
             <textarea rows={4} className="input-field" placeholder="Briefly highlight why you are a great fit..." {...register('coverLetter')} />
           </div>
 

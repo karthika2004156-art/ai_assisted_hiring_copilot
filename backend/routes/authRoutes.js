@@ -8,7 +8,9 @@ const {
   updateProfile,
   forgotPassword,
   resetPassword,
-  getUsers
+  getUsers,
+  updateStaffUser,
+  changePassword
 } = require('../controllers/authController');
 const {
   validateRegister,
@@ -27,8 +29,10 @@ router.post('/reset-password', validateResetPassword, resetPassword);
 router.get('/profile', protect, getProfile);
 router.get('/me', protect, getProfile);
 router.put('/profile', protect, updateProfile);
+router.put('/change-password', protect, changePassword);
 
 router.get('/users', protect, authorizeRoles('Admin', 'Management', 'HR', 'HiringManager'), getUsers);
 router.post('/users', protect, authorizeRoles('Admin', 'Management'), validateRegister, createStaffUser);
+router.put('/users/:id', protect, authorizeRoles('Admin', 'Management'), updateStaffUser);
 
 module.exports = router;

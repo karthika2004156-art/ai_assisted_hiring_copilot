@@ -31,8 +31,8 @@ const ForgotPasswordPage = () => {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="card p-8">
-        <h1 className="text-2xl font-extrabold text-[#102B46]">Forgot Password</h1>
-        <p className="mt-1 text-sm text-slate-600">Enter your registered email to receive a password reset token.</p>
+        <h1 className="text-2xl font-extrabold text-white">Forgot Password</h1>
+        <p className="mt-1 text-sm text-neutral-400">Enter your registered email to receive a password reset token.</p>
 
         <div className="mt-4">
           <ErrorAlert message={error} />
@@ -40,7 +40,7 @@ const ForgotPasswordPage = () => {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-[#102B46]">Email Address</label>
+            <label className="mb-1 block text-sm font-semibold text-neutral-200">Email Address</label>
             <input type="email" required className="input-field" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <button type="submit" disabled={loading} className="btn-primary w-full">
@@ -49,17 +49,17 @@ const ForgotPasswordPage = () => {
         </form>
 
         {devToken && (
-          <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
+          <div className="mt-5 rounded-xl border border-[#FFB347]/40 bg-[#242424] p-4 text-xs text-[#FFB347]">
             <p className="font-bold">Development Mock Email Token:</p>
-            <p className="mt-1 break-all font-mono">{devToken}</p>
-            <Link to={`/reset-password?token=${devToken}`} className="mt-2 inline-block font-semibold text-[#2563EB] underline">
+            <p className="mt-1 break-all font-mono text-white">{devToken}</p>
+            <Link to={`/reset-password?token=${devToken}`} className="mt-2 inline-block font-semibold text-[#FF7A1A] underline">
               Proceed to Reset Password →
             </Link>
           </div>
         )}
 
-        <p className="mt-6 text-center text-sm text-slate-600">
-          <Link to="/login" className="font-semibold text-[#2563EB] hover:underline">
+        <p className="mt-6 text-center text-sm text-neutral-400">
+          <Link to="/login" className="font-semibold text-[#FFB347] hover:text-[#FF5A00]">
             Back to Sign In
           </Link>
         </p>

@@ -10,26 +10,26 @@ const ApplicationConfirmationPage = () => {
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
       <div className="card p-8 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-[#16A078]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#FF5A00]/50 bg-[#FF5A00]/20 text-[#FFB347] shadow-[0_0_25px_rgba(255,90,0,0.45)]">
           <CheckCircle2 className="h-9 w-9" />
         </div>
-        <h1 className="mt-4 text-2xl font-extrabold text-[#102B46]">Application Submitted!</h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <h1 className="mt-4 text-2xl font-extrabold text-white">Application Submitted!</h1>
+        <p className="mt-2 text-sm text-neutral-300">
           Thank you for applying{vacancy ? ` for ${vacancy.title}` : ''}. Your CV has been safely received and queued for HR review.
         </p>
 
         {app && (
-          <div className="mt-6 rounded-xl border border-slate-200 bg-[#F4F6F9] p-5 text-left text-sm space-y-2">
+          <div className="mt-6 space-y-2 rounded-xl border border-[#FF5A00]/25 bg-[#242424]/80 p-5 text-left text-sm">
             <div className="flex justify-between">
-              <span className="text-slate-500">Application ID</span>
-              <span className="font-mono text-xs font-semibold text-[#102B46]">{app._id}</span>
+              <span className="text-neutral-400">Application ID</span>
+              <span className="font-mono text-xs font-semibold text-[#FFB347]">{app._id}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Candidate</span>
-              <span className="font-semibold text-[#102B46]">{app.candidateName}</span>
+              <span className="text-neutral-400">Candidate</span>
+              <span className="font-semibold text-white">{app.candidateName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Current Stage</span>
+              <span className="text-neutral-400">Current Stage</span>
               <StatusBadge status={app.status} />
             </div>
           </div>
