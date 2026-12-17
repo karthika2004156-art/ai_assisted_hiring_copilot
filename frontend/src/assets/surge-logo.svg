@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" fill="none">
+  <rect width="44" height="44" rx="10" fill="#181818" stroke="#FF5A00" stroke-opacity="0.5"/>
+  <path d="M22 8L34 15V29L22 36L10 29V15L22 8Z" fill="#FF5A00"/>
+  <path d="M22 8L34 15L22 22L10 15L22 8Z" fill="#FFB347"/>
+  <text x="54" y="21" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#FFFFFF">SURGE GLOBAL</text>
+  <text x="54" y="35" font-family="Inter, sans-serif" font-weight="600" font-size="10" fill="#FF7A1A">AI Hiring Copilot</text>
+</svg>
