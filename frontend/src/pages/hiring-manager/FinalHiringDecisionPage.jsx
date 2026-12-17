@@ -1,6 +1,7 @@
 // PB06: Review submitted vacancies awaiting approval
 // PB07: Approve submitted vacancy
 // PB08: Reject submitted vacancy
+// PB09: Publish approved vacancy
 import { useEffect, useState } from 'react';
 import { Award, XCircle, Download } from 'lucide-react';
 import { interviewAPI } from '../../services/api';
