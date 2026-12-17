@@ -32,8 +32,8 @@ const ResetPasswordPage = () => {
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="card p-8">
-        <h1 className="text-2xl font-extrabold text-[#102B46]">Reset Password</h1>
-        <p className="mt-1 text-sm text-slate-600">Paste your reset token and choose a new password.</p>
+        <h1 className="text-2xl font-extrabold text-white">Reset Password</h1>
+        <p className="mt-1 text-sm text-neutral-400">Paste your reset token and choose a new password.</p>
 
         <div className="mt-4">
           <ErrorAlert message={error} />
@@ -41,11 +41,11 @@ const ResetPasswordPage = () => {
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-[#102B46]">Reset Token</label>
+            <label className="mb-1 block text-sm font-semibold text-neutral-200">Reset Token</label>
             <input required className="input-field font-mono text-xs" value={token} onChange={(e) => setToken(e.target.value)} />
           </div>
           <div>
-            <label className="mb-1 block text-sm font-semibold text-[#102B46]">New Password (min 6 chars)</label>
+            <label className="mb-1 block text-sm font-semibold text-neutral-200">New Password (min 6 chars)</label>
             <input
               type="password"
               minLength={6}
@@ -60,8 +60,8 @@ const ResetPasswordPage = () => {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
-          <Link to="/login" className="font-semibold text-[#2563EB] hover:underline">
+        <p className="mt-6 text-center text-sm text-neutral-400">
+          <Link to="/login" className="font-semibold text-[#FFB347] hover:text-[#FF5A00]">
             Back to Sign In
           </Link>
         </p>

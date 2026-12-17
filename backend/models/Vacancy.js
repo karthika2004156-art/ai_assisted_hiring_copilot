@@ -1,4 +1,5 @@
 // PB01: Vacancy creation feature
+// PB02: Vacancy responsibilities support
 const mongoose = require('mongoose');
 
 const vacancySchema = new mongoose.Schema({

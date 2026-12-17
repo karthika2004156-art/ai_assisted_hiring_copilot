@@ -8,7 +8,7 @@ const ProtectedRoute = ({ allowedRoles, children }) => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F4F6F9]">
+      <div className="flex min-h-screen items-center justify-center bg-[#111111]">
         <LoadingSpinner label="Verifying session..." />
       </div>
     );

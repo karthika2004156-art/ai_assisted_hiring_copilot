@@ -3,27 +3,117 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #F4F6F9;
-    color: #0F172A;
+    background-color: #111111;
+    background-image:
+      radial-gradient(ellipse 60% 45% at 15% 0%, rgba(255, 90, 0, 0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 40% at 85% 10%, rgba(255, 179, 71, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255, 90, 0, 0.08) 0%, transparent 65%);
+    background-attachment: fixed;
+    color: #FFFFFF;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2E2E2E;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF5A00;
   }
 }
 
 @layer components {
+  .perspective-3d {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .text-gradient-orange {
+    background: linear-gradient(90deg, #FF5A00 0%, #FF7A1A 35%, #FFB347 65%, #FF5A00 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 5s ease infinite;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#FF5A00] via-[#FF7A1A] to-[#FF5A00] bg-[length:200%_auto] px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_25px_-5px_rgba(255,90,0,0.6),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-right hover:shadow-[0_14px_34px_-4px_rgba(255,90,0,0.8),inset_0_1px_0_rgba(255,255,255,0.45)] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
   }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+    transform: translateX(-130%);
+    transition: transform 0.65s ease;
+  }
+
+  .btn-primary:hover::after {
+    transform: translateX(130%);
+  }
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#102B46] shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#FF5A00]/35 bg-[#242424]/90 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF7A1A] hover:bg-[#2B2B2B] hover:text-[#FFB347] hover:shadow-[0_10px_24px_-6px_rgba(255,90,0,0.35)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
   }
+
   .btn-success {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#16A078] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#FF7A1A] to-[#FFB347] px-4 py-2.5 text-sm font-bold text-[#111111] shadow-[0_8px_24px_-5px_rgba(255,179,71,0.5),inset_0_1px_0_rgba(255,255,255,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-4px_rgba(255,179,71,0.7)] active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
   }
+
   .card {
-    @apply rounded-xl border border-slate-200/80 bg-white shadow-sm;
+    @apply rounded-2xl border border-[#FF5A00]/20 bg-[#1B1B1B]/85 text-white shadow-[0_18px_42px_-14px_rgba(0,0,0,0.88),0_0_24px_-10px_rgba(255,90,0,0.22),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl transition-all duration-300;
   }
+
+  .card-3d-hover {
+    @apply hover:-translate-y-1.5 hover:border-[#FF5A00]/60 hover:shadow-[0_26px_55px_-14px_rgba(0,0,0,0.95),0_0_38px_-6px_rgba(255,90,0,0.42),inset_0_1px_0_rgba(255,179,71,0.2)];
+  }
+
+  .glass-dark {
+    @apply border border-[#FF5A00]/30 bg-[#1D1D1D]/80 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_-10px_rgba(255,90,0,0.3),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl;
+  }
+
   .input-field {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20;
+    @apply w-full rounded-xl border border-[#333333] bg-[#161616]/95 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 shadow-[inset_0_2px_6px_rgba(0,0,0,0.55)] transition-all duration-200 focus:border-[#FF5A00] focus:bg-[#1A1A1A] focus:outline-none focus:ring-4 focus:ring-[#FF5A00]/20;
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(255, 90, 0, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 90, 0, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-page-enter,
+  .animate-orbit-slow,
+  .animate-orbit-slow-reverse,
+  .animate-pulse-glow,
+  .text-gradient-orange {
+    animation: none !important;
   }
 }

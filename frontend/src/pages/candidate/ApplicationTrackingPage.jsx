@@ -32,11 +32,11 @@ const ApplicationTrackingPage = () => {
           {apps.map((app) => {
             const currentIdx = STAGES.indexOf(app.status);
             return (
-              <div key={app._id} className="card p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div key={app._id} className="card card-3d-hover p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                   <div>
-                    <h3 className="text-lg font-bold text-[#102B46]">{app.vacancyId?.title || 'Vacancy'}</h3>
-                    <p className="text-xs text-slate-500">{app.vacancyId?.department} • Applied on {formatDate(app.createdAt)}</p>
+                    <h3 className="text-lg font-bold text-white">{app.vacancyId?.title || 'Vacancy'}</h3>
+                    <p className="text-xs text-neutral-400">{app.vacancyId?.department} • Applied on {formatDate(app.createdAt)}</p>
                   </div>
                   <StatusBadge status={app.status} />
                 </div>
@@ -47,20 +47,20 @@ const ApplicationTrackingPage = () => {
                     return (
                       <div key={stage} className="flex items-center gap-2.5">
                         {completed ? (
-                          <CheckCircle2 className="h-5 w-5 shrink-0 text-[#16A078]" />
+                          <CheckCircle2 className="h-5 w-5 shrink-0 text-[#FF7A1A]" />
                         ) : (
-                          <Circle className="h-5 w-5 shrink-0 text-slate-300" />
+                          <Circle className="h-5 w-5 shrink-0 text-neutral-600" />
                         )}
-                        <span className={`text-sm font-medium ${completed ? 'text-[#102B46]' : 'text-slate-400'}`}>{stage}</span>
+                        <span className={`text-sm font-medium ${completed ? 'text-white' : 'text-neutral-500'}`}>{stage}</span>
                       </div>
                     );
                   })}
                 </div>
 
                 {app.offerLetterText && (
-                  <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                    <h4 className="text-sm font-bold text-[#16A078]">Official Offer Letter</h4>
-                    <pre className="mt-2 whitespace-pre-wrap font-sans text-xs text-slate-700">{app.offerLetterText}</pre>
+                  <div className="mt-6 rounded-xl border border-[#FF5A00]/40 bg-[#242424] p-4">
+                    <h4 className="text-sm font-bold text-[#FFB347]">Official Offer Letter</h4>
+                    <pre className="mt-2 whitespace-pre-wrap font-sans text-xs text-neutral-200">{app.offerLetterText}</pre>
                   </div>
                 )}
               </div>

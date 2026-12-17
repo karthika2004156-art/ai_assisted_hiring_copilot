@@ -39,32 +39,32 @@ const VacancyForm = ({ initialValues = {}, onSubmit, submitting = false, submitL
     <form onSubmit={handleSubmit(handleFormSubmit)} className="card space-y-5 p-6">
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Job Title *</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Job Title *</label>
           <input
             className="input-field"
             placeholder="e.g., Senior Full Stack Engineer"
             {...register('title', { required: 'Job title is required' })}
           />
-          {errors.title && <p className="mt-1 text-xs text-rose-600">{errors.title.message}</p>}
+          {errors.title && <p className="mt-1 text-xs text-rose-400">{errors.title.message}</p>}
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Department *</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Department *</label>
           <input
             className="input-field"
             placeholder="e.g., Engineering"
             {...register('department', { required: 'Department is required' })}
           />
-          {errors.department && <p className="mt-1 text-xs text-rose-600">{errors.department.message}</p>}
+          {errors.department && <p className="mt-1 text-xs text-rose-400">{errors.department.message}</p>}
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Location</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Location</label>
           <input className="input-field" {...register('location')} />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Employment Type</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Employment Type</label>
           <select className="input-field" {...register('employmentType')}>
             <option value="Full-Time">Full-Time</option>
             <option value="Part-Time">Part-Time</option>
@@ -74,39 +74,39 @@ const VacancyForm = ({ initialValues = {}, onSubmit, submitting = false, submitL
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Salary Range</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Salary Range</label>
           <input className="input-field" placeholder="e.g., $3,000 - $4,500 / month" {...register('salaryRange')} />
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Minimum Experience (Years)</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Minimum Experience (Years)</label>
           <input type="number" min="0" className="input-field" {...register('experienceYears')} />
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Role Overview</label>
+        <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Role Overview</label>
         <textarea rows={2} className="input-field" placeholder="Short summary of the role..." {...register('description')} />
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Key Responsibilities *</label>
+        <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Key Responsibilities *</label>
         <textarea
           rows={4}
           className="input-field"
           placeholder="Outline core deliverables and responsibilities..."
           {...register('responsibilities', { required: 'Responsibilities are required' })}
         />
-        {errors.responsibilities && <p className="mt-1 text-xs text-rose-600">{errors.responsibilities.message}</p>}
+        {errors.responsibilities && <p className="mt-1 text-xs text-rose-400">{errors.responsibilities.message}</p>}
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Required Skills (comma-separated)</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Required Skills (comma-separated)</label>
           <input className="input-field" placeholder="React, Node.js, MongoDB" {...register('requiredSkills')} />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-semibold text-[#102B46]">Preferred Skills (comma-separated)</label>
+          <label className="mb-1.5 block text-sm font-semibold text-neutral-200">Preferred Skills (comma-separated)</label>
           <input className="input-field" placeholder="TypeScript, Docker, AWS" {...register('preferredSkills')} />
         </div>
       </div>

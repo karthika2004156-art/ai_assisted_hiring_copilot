@@ -50,7 +50,7 @@ const HRShortlistingPage = () => {
       ) : (
         <div className="space-y-4">
           {apps.map((app) => (
-            <div key={app._id} className="card p-5">
+            <div key={app._id} className="card card-3d-hover p-5">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-3">

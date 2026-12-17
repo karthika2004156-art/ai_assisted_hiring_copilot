@@ -1,4 +1,7 @@
 const Notification = require('../models/Notification');
+const User = require('../models/User');
+const AuditLog = require('../models/AuditLog');
+const { sendEmail } = require('../services/emailService');
 const asyncHandler = require('../utils/asyncHandler');
 const ApiResponse = require('../utils/apiResponse');
 
@@ -37,4 +40,42 @@ const markAllAsRead = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, null, 'All notifications marked as read');
 });
 
-module.exports = { getNotifications, markAsRead, markAllAsRead };
+const submitContactInquiry = asyncHandler(async (req, res) => {
+  const { name, email, subject, message } = req.body;
+  if (!name || !String(name).trim() || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || !String(message).trim()) {
+    return ApiResponse.error(res, 'Valid name, email, and message are required', 400);
+  }
+
+  const hrTeam = await User.find({ role: { $in: ['HR', 'Admin'] }, isActive: true }).select('_id email');
+  await Promise.all(
+    hrTeam.map((member) =>
+      Notification.create({
+        userId: member._id,
+        recipientEmail: member.email,
+        title: `Talent Inquiry: ${subject || 'General Contact'}`,
+        message: `From ${String(name).trim()} (${email}): ${String(message).trim()}`,
+        type: 'INFO',
+        relatedEntityType: 'Contact'
+      })
+    )
+  );
+
+  await sendEmail({
+    to: email,
+    subject: 'Surge Global Talent Team — Inquiry Received',
+    text: `Dear ${String(name).trim()},\n\nThank you for contacting Surge Global Talent Acquisition. Our HR team has received your inquiry and will respond shortly.`
+  });
+
+  await AuditLog.create({
+    action: 'CONTACT_INQUIRY',
+    entityType: 'Notification',
+    performedBy: email,
+    userRole: 'Public',
+    ipAddress: req.ip,
+    details: { subject: subject || 'General Contact' }
+  });
+
+  return ApiResponse.success(res, { received: true }, 'Your inquiry has been delivered to our Talent Team.', 201);
+});
+
+module.exports = { getNotifications, markAsRead, markAllAsRead, submitContactInquiry };

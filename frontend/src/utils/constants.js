@@ -17,25 +17,17 @@ export const ROLE_LABELS = {
 };
 
 export const STATUS_COLORS = {
-  Pending: 'bg-amber-50 text-amber-700 border-amber-200',
-  Approved: 'bg-blue-50 text-blue-700 border-blue-200',
-  Published: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  Closed: 'bg-slate-100 text-slate-600 border-slate-200',
-  Applied: 'bg-slate-100 text-slate-700 border-slate-200',
-  Screened: 'bg-blue-50 text-blue-700 border-blue-200',
-  Shortlisted: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  OnHold: 'bg-amber-50 text-amber-700 border-amber-200',
-  Rejected: 'bg-rose-50 text-rose-700 border-rose-200',
-  Hired: 'bg-[#16A078]/15 text-[#16A078] border-[#16A078]/30',
-  Scheduled: 'bg-blue-50 text-blue-700 border-blue-200',
-  Completed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  Cancelled: 'bg-slate-100 text-slate-600 border-slate-200'
+  Pending: 'bg-[#FFB347]/15 text-[#FFB347] border-[#FFB347]/40',
+  Approved: 'bg-[#FF7A1A]/15 text-[#FF7A1A] border-[#FF7A1A]/40',
+  Published: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+  Closed: 'bg-neutral-700/40 text-neutral-300 border-neutral-600/50',
+  Applied: 'bg-neutral-700/40 text-neutral-200 border-neutral-600/50',
+  Screened: 'bg-[#FF7A1A]/15 text-[#FF7A1A] border-[#FF7A1A]/40',
+  Shortlisted: 'bg-[#FF5A00]/20 text-[#FFB347] border-[#FF5A00]/50',
+  OnHold: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
+  Rejected: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
+  Hired: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
+  Scheduled: 'bg-[#FF7A1A]/15 text-[#FF7A1A] border-[#FF7A1A]/40',
+  Completed: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+  Cancelled: 'bg-neutral-700/40 text-neutral-300 border-neutral-600/50'
 };
-
-export const DEMO_ACCOUNTS = [
-  { role: 'Candidate', email: 'candidate@surgeglobal.demo', password: 'Password123!' },
-  { role: 'HR', email: 'hr@surgeglobal.demo', password: 'Password123!' },
-  { role: 'Interviewer', email: 'interviewer@surgeglobal.demo', password: 'Password123!' },
-  { role: 'HiringManager', email: 'hiringmanager@surgeglobal.demo', password: 'Password123!' },
-  { role: 'Management', email: 'management@surgeglobal.demo', password: 'Password123!' }
-];

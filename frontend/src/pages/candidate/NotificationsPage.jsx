@@ -57,20 +57,20 @@ const NotificationsPage = () => {
           {items.map((n) => (
             <div
               key={n._id}
-              className={`card flex items-start justify-between gap-4 p-4 ${n.isRead ? 'opacity-80' : 'border-l-4 border-l-[#2563EB]'}`}
+              className={`card flex items-start justify-between gap-4 p-4 ${n.isRead ? 'opacity-75' : 'border-l-4 border-l-[#FF5A00]'}`}
             >
               <div className="flex items-start gap-3">
-                <div className="mt-0.5 rounded-lg bg-blue-50 p-2 text-[#2563EB]">
+                <div className="mt-0.5 rounded-lg border border-[#FF5A00]/30 bg-[#242424] p-2 text-[#FF7A1A]">
                   <Bell className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#102B46]">{n.title}</h3>
-                  <p className="mt-1 text-sm text-slate-600">{n.message}</p>
-                  <p className="mt-1 text-xs text-slate-400">{formatDateTime(n.createdAt)}</p>
+                  <h3 className="text-sm font-bold text-white">{n.title}</h3>
+                  <p className="mt-1 text-sm text-neutral-300">{n.message}</p>
+                  <p className="mt-1 text-xs text-neutral-500">{formatDateTime(n.createdAt)}</p>
                 </div>
               </div>
               {!n.isRead && (
-                <button onClick={() => handleMarkRead(n._id)} className="shrink-0 text-xs font-semibold text-[#2563EB] hover:underline">
+                <button onClick={() => handleMarkRead(n._id)} className="shrink-0 text-xs font-semibold text-[#FFB347] hover:text-[#FF5A00]">
                   Mark Read
                 </button>
               )}

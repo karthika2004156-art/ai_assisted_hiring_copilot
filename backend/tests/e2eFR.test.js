@@ -12,6 +12,7 @@ const Application = require('../models/Application');
 const Interview = require('../models/Interview');
 const Feedback = require('../models/Feedback');
 const Notification = require('../models/Notification');
+const User = require('../models/User');
 
 const api = (server, method, urlPath, { token, body, isMultipart } = {}) =>
   new Promise((resolve, reject) => {
@@ -82,6 +83,7 @@ const buildMultipartCV = (fields, fileField, filename, fileBuf, mimeType) => {
   let createdVacancyId = null;
   let createdAppId = null;
   let createdInterviewId = null;
+  let createdStaffId = null;
   let uploadedFilename = null;
 
   try {
@@ -227,9 +229,35 @@ const buildMultipartCV = (fields, fileField, filename, fileBuf, mimeType) => {
     assert.strictEqual(pdfRepRes.status, 200);
     assert.ok(pdfRepRes.raw.slice(0, 4).toString() === '%PDF');
 
-    console.log('E2E FR01-FR09 verification passed 100%!');
+    // Staff Provisioning & Role Update (Management/Admin)
+    const staffEmail = `e2e.staff.${Date.now()}@surgeglobal.demo`;
+    const staffRes = await api(server, 'POST', '/api/auth/users', {
+      token: mgmtToken,
+      body: { name: 'E2E Staff', email: staffEmail, password: 'Password123!', role: 'Interviewer', department: 'QA' }
+    });
+    assert.strictEqual(staffRes.status, 201);
+    createdStaffId = staffRes.body.data._id;
+
+    const staffUpdate = await api(server, 'PUT', `/api/auth/users/${createdStaffId}`, {
+      token: mgmtToken,
+      body: { role: 'HR', isActive: true }
+    });
+    assert.strictEqual(staffUpdate.status, 200);
+    assert.strictEqual(staffUpdate.body.data.role, 'HR');
+
+    // Contact Inquiry Persistence
+    const contactRes = await api(server, 'POST', '/api/notifications/contact', {
+      body: { name: 'E2E Inquiry', email: 'inquiry@example.com', subject: 'Role Question', message: 'Hello team' }
+    });
+    assert.strictEqual(contactRes.status, 201);
+
+    console.log('E2E FR01-FR09 + Staff Provisioning + Contact Inquiry verification passed 100%!');
   } finally {
     // Cleanup E2E test records
+    if (createdStaffId) {
+      await User.findByIdAndDelete(createdStaffId);
+    }
+    await Notification.deleteMany({ relatedEntityType: 'Contact', message: /inquiry@example\.com/ });
     if (createdInterviewId) {
       await Feedback.deleteMany({ interviewId: createdInterviewId });
       await Interview.findByIdAndDelete(createdInterviewId);

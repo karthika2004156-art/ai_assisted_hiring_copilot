@@ -18,6 +18,7 @@ import LoginPage from '../pages/auth/LoginPage';
 import RegisterPage from '../pages/auth/RegisterPage';
 import ForgotPasswordPage from '../pages/auth/ForgotPasswordPage';
 import ResetPasswordPage from '../pages/auth/ResetPasswordPage';
+import AccountSecurityPage from '../pages/auth/AccountSecurityPage';
 
 // Candidate
 import CandidateDashboardPage from '../pages/candidate/CandidateDashboardPage';
@@ -61,6 +62,8 @@ import RecruitmentAnalyticsPage from '../pages/management/RecruitmentAnalyticsPa
 import PipelineReportsPage from '../pages/management/PipelineReportsPage';
 import TimeToHireReportsPage from '../pages/management/TimeToHireReportsPage';
 import ExportReportsPage from '../pages/management/ExportReportsPage';
+import StaffManagementPage from '../pages/management/StaffManagementPage';
+import AuditLogsPage from '../pages/management/AuditLogsPage';
 
 const AppRoutes = () => (
   <Routes>
@@ -94,6 +97,8 @@ const AppRoutes = () => (
       <Route path="/candidate/applications" element={<MyApplicationsPage />} />
       <Route path="/candidate/tracking" element={<ApplicationTrackingPage />} />
       <Route path="/candidate/notifications" element={<NotificationsPage />} />
+      <Route path="/notifications" element={<NotificationsPage />} />
+      <Route path="/account/security" element={<AccountSecurityPage />} />
     </Route>
 
     {/* Protected HR / Admin / Staff Routes */}
@@ -162,6 +167,8 @@ const AppRoutes = () => (
       <Route path="/management/pipeline" element={<PipelineReportsPage />} />
       <Route path="/management/time-to-hire" element={<TimeToHireReportsPage />} />
       <Route path="/management/export" element={<ExportReportsPage />} />
+      <Route path="/management/staff" element={<StaffManagementPage />} />
+      <Route path="/management/audit-logs" element={<AuditLogsPage />} />
     </Route>
 
     <Route path="*" element={<Navigate to="/" replace />} />
