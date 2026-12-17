@@ -1,3 +1,4 @@
+// PB06: Review submitted vacancies awaiting approval
 import { useEffect, useState } from 'react';
 import { Award, XCircle, Download } from 'lucide-react';
 import { interviewAPI } from '../../services/api';
