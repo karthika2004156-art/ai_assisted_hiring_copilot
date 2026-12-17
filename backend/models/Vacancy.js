@@ -1,6 +1,7 @@
 // PB01: Vacancy creation feature
 // PB02: Vacancy responsibilities support
 // PB03: Required and preferred skills support
+// PB04: Qualifications and experience requirements
 const mongoose = require('mongoose');
 
 const vacancySchema = new mongoose.Schema({
