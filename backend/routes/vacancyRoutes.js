@@ -2,6 +2,7 @@
 // PB05: Update existing vacancy feature
 // PB07: Approve submitted vacancy
 // PB08: Reject submitted vacancy
+// PB09: Publish approved vacancy
 const express = require('express');
 const router = express.Router();
 const {

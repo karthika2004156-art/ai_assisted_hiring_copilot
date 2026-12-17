@@ -6,6 +6,7 @@
 // PB06: Review submitted vacancies awaiting approval
 // PB07: Approve submitted vacancy
 // PB08: Reject submitted vacancy
+// PB09: Publish approved vacancy
 const Vacancy = require('../models/Vacancy');
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
