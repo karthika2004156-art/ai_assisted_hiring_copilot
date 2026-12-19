@@ -1,3 +1,4 @@
+// PB10 & PB11: Browse published vacancies and view vacancy details
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { applicationAPI } from '../../services/api';
