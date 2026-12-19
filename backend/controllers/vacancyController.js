@@ -8,6 +8,10 @@
 // PB08: Reject submitted vacancy
 // PB09: Publish approved vacancy
 // PB10 & PB11: Browse published vacancies and view vacancy details
+// PB15: Extract structured candidate profile information from uploaded CVs
+// PB16: Anonymise configured personal identifiers in screening view
+// PB17: Analyse candidate skills explicitly stated in parsed CV
+// PB18: Compare candidate education and experience with vacancy requirements
 const Vacancy = require('../models/Vacancy');
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');

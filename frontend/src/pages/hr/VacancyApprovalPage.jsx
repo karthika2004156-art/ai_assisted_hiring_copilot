@@ -1,4 +1,8 @@
 // PB01: Vacancy creation feature
+// PB15: Extract structured candidate profile information from uploaded CVs
+// PB16: Anonymise configured personal identifiers in screening view
+// PB17: Analyse candidate skills explicitly stated in parsed CV
+// PB18: Compare candidate education and experience with vacancy requirements
 import { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle, Globe } from 'lucide-react';
 import { vacancyAPI } from '../../services/api';
