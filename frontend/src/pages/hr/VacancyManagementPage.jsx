@@ -3,6 +3,7 @@
 // PB03: Required and preferred skills support
 // PB04: Qualifications and experience requirements
 // PB05: Update existing vacancy feature
+// PB14: Associate candidate application with selected vacancy
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PlusCircle, Edit2, XCircle, Globe } from 'lucide-react';

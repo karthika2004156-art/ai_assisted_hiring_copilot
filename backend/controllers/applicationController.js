@@ -1,4 +1,5 @@
 // PB12 & PB13: CV upload validation and candidate application submission
+// PB14: Associate candidate application with selected vacancy
 const fs = require('fs');
 const path = require('path');
 const Application = require('../models/Application');
