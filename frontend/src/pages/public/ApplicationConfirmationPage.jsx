@@ -1,3 +1,4 @@
+// PB12 & PB13: CV upload validation and candidate application submission
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import StatusBadge from '../../components/common/StatusBadge';
