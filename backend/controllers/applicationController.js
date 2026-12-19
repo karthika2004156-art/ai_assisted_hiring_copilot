@@ -4,6 +4,7 @@
 // PB16: Anonymise configured personal identifiers in screening view
 // PB17: Analyse candidate skills explicitly stated in parsed CV
 // PB18: Compare candidate education and experience with vacancy requirements
+// PB22-PB25: HR view ranked candidates, review evidence, and manual shortlist/reject decisions
 const fs = require('fs');
 const path = require('path');
 const Application = require('../models/Application');
