@@ -1,3 +1,4 @@
+// PB19-PB21: Calculate candidate matching score, rank candidates, and show evidence/explanations
 const Application = require('../models/Application');
 const Vacancy = require('../models/Vacancy');
 const AuditLog = require('../models/AuditLog');
