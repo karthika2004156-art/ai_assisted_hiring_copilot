@@ -1,5 +1,9 @@
 // PB12 & PB13: CV upload validation and candidate application submission
 // PB14: Associate candidate application with selected vacancy
+// PB15: Extract structured candidate profile information from uploaded CVs
+// PB16: Anonymise configured personal identifiers in screening view
+// PB17: Analyse candidate skills explicitly stated in parsed CV
+// PB18: Compare candidate education and experience with vacancy requirements
 const fs = require('fs');
 const path = require('path');
 const Application = require('../models/Application');
