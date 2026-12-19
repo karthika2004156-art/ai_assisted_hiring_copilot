@@ -1,3 +1,4 @@
+// PB14: Associate candidate application with selected vacancy
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, ShieldAlert } from 'lucide-react';
