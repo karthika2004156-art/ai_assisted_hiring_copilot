@@ -1,4 +1,5 @@
 // PB12 & PB13: CV upload validation and candidate application submission
+// PB22-PB25: HR view ranked candidates, review evidence, and manual shortlist/reject decisions
 const express = require('express');
 const router = express.Router();
 const {
