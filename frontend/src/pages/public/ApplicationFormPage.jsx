@@ -1,3 +1,4 @@
+// PB12 & PB13: CV upload validation and candidate application submission
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
